@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr Anna Olsson Rost — The History of Ofsted — Interview</title>
+<style>
+  :root { --bg:#0f1117; --panel:#171a23; --line:#1f2330; --hi:#2a3350;
+           --txt:#e7e9ee; --mut:#9aa3b2; --accent:#6ea8fe; --q:#7ee0c0; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+         font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  header { padding:18px 22px 6px; max-width:980px; margin:0 auto; }
+  h1 { font-size:20px; margin:0 0 2px; }
+  .sub { color:var(--mut); font-size:13px; }
+  .nav { max-width:980px; margin:0 auto; padding:0 22px; font-size:13px; }
+  .nav a { color:var(--accent); text-decoration:none; }
+  .wrap { display:flex; flex-direction:column; gap:0; max-width:980px; margin:0 auto;
+          padding:0 16px 60px; }
+  .videobox { position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0 10px; }
+  video { width:100%; border-radius:12px; background:#000; max-height:58vh; }
+  .controls { display:flex; gap:8px; align-items:center; margin:8px 2px 2px; flex-wrap:wrap; }
+  .controls button { background:var(--line); color:var(--txt); border:1px solid #2b3040;
+        border-radius:8px; padding:7px 13px; font-size:13px; cursor:pointer; }
+  .controls button:hover { background:var(--hi); }
+  .controls .on { background:var(--accent); color:#0b0e14; border-color:var(--accent); }
+  .hint { color:var(--mut); font-size:12.5px; }
+  /* Quality segmented switch: two clearly-distinct options */
+  .qual { display:inline-flex; align-items:stretch; border:1px solid #2c4a7a; border-radius:9px;
+          overflow:hidden; background:#0d1626; }
+  .qual .lbl { display:flex; align-items:center; padding:0 9px; font-size:11px; color:var(--mut);
+        text-transform:uppercase; letter-spacing:.04em; border-right:1px solid #22304a; }
+  .qual button { background:transparent; color:var(--mut); border:none; border-radius:0;
+        padding:7px 14px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .qual button:hover { background:#16243d; color:var(--txt); }
+  .qual button.sel { background:var(--accent); color:#06101f; }
+  .qual button.sel .tag { opacity:.8; font-weight:600; }
+  .qual .tag { font-size:10px; }
+  .transcript { background:var(--panel); border-radius:12px; overflow:hidden; }
+  .line { display:flex; gap:12px; padding:10px 14px; border-top:1px solid var(--line);
+          scroll-margin-top:62vh; }
+  .line:first-child { border-top:none; }
+  .line:hover { background:#1b1f2b; }
+  .line.active { background:var(--hi); }
+  /* Clickable timestamp 'pill' — NOT selectable, so copying text skips it */
+  .ts { flex:0 0 auto; align-self:flex-start; display:inline-flex; align-items:center; gap:5px;
+        font-variant-numeric:tabular-nums; font-size:12.5px; font-weight:600;
+        color:var(--accent); background:#10213f; border:1px solid #2c4a7a;
+        border-radius:999px; padding:3px 10px 3px 8px; cursor:pointer; font-family:inherit;
+        user-select:none; -webkit-user-select:none; transition:background .12s,border-color .12s; }
+  .ts .play { font-size:9px; opacity:.85; }
+  .ts:hover { background:var(--accent); color:#06101f; border-color:var(--accent); }
+  .line.active .ts { background:var(--accent); color:#06101f; border-color:var(--accent); }
+  .body { flex:1; }
+  .spk { font-weight:700; font-size:12.5px; letter-spacing:.02em;
+         text-transform:uppercase; margin-right:4px; user-select:none; -webkit-user-select:none; }
+  .spk-interviewer { color:var(--accent); }
+  .spk-jonathan { color:var(--q); }
+  .txt { color:var(--txt); -webkit-user-select:text; user-select:text; }
+  a { color:var(--accent); }
+  /* Full-transcript overlay */
+  .overlay { position:fixed; inset:0; background:rgba(6,8,14,.85); z-index:50;
+             display:none; padding:24px; }
+  .overlay.show { display:flex; }
+  .sheet { background:var(--panel); border:1px solid #262b3a; border-radius:14px;
+           max-width:820px; width:100%; margin:auto; max-height:90vh; display:flex; flex-direction:column; }
+  .sheet header { display:flex; align-items:center; justify-content:space-between; gap:10px;
+                  padding:16px 20px; border-bottom:1px solid var(--line); max-width:none; }
+  .sheet h2 { font-size:16px; margin:0; }
+  .sheet .acts { display:flex; gap:8px; }
+  .sheet .acts button { background:var(--line); color:var(--txt); border:1px solid #2b3040;
+        border-radius:8px; padding:7px 13px; font-size:13px; cursor:pointer; }
+  .sheet .acts .primary { background:var(--accent); color:#06101f; border-color:var(--accent); font-weight:600; }
+  .full { padding:18px 22px; overflow:auto; white-space:pre-wrap; line-height:1.7;
+          font-size:15px; -webkit-user-select:text; user-select:text; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dr Anna Olsson Rost — The History of Ofsted — Interview</h1>
+  <div class="sub"></div>
+</header>
+<div class="nav"><a href="index.html">← Back to all parts</a></div>
+<div class="wrap">
+  <div class="videobox">
+    <video id="v" controls preload="metadata" playsinline src="C0490.mp4"></video>
+    <div class="controls">
+      <button id="follow" class="on" onclick="toggleFollow()">Auto-scroll: on</button>
+      <span class="qual" style="display:none">
+        <span class="lbl">Quality</span>
+        <button id="qHD" class="sel" onclick="setQuality(false)">HD <span class="tag">720p</span></button>
+        <button id="q4K" onclick="setQuality(true)">4K <span class="tag">2160p</span></button>
+      </span>
+      <button onclick="openFull()">📄 Full transcript</button>
+      <span class="hint">Click a <strong>blue time pill</strong> to jump there. Select the text to copy it — the times won’t be included.</span>
+    </div>
+  </div>
+  <div class="transcript" id="t">
+<div class="line" data-start="1.00" data-i="0"><button class="ts" onclick="seek(1.00)" title="Jump to 0:01" aria-label="Jump to 0:01"><span class="play">▶</span>0:01</button><div class="body"><span class="spk spk-interviewer">INTERVIEWER:</span> <span class="txt">Welcome, Anna. Do you want to tell us a little bit about your project?</span></div></div>
+<div class="line" data-start="5.00" data-i="1"><button class="ts" onclick="seek(5.00)" title="Jump to 0:05" aria-label="Jump to 0:05"><span class="play">▶</span>0:05</button><div class="body"><span class="spk spk-anna">ANNA:</span> <span class="txt">Yes, absolutely. So my project is mainly to do with archival research because I&#x27;m a historian. It&#x27;s about the history of Ofsted, and I found that there wasn&#x27;t a lot out there about the history of Ofsted, which was quite surprising actually. But I felt like, oh yeah, there&#x27;s a bit of a gap in the market, so I&#x27;m going to look at that. And I&#x27;m really interested as a historian of education in policy as well, so that&#x27;s part of it. The second part of my project then is to think about how the sources I found in the archive can be used as a bit of a stimulus for people who&#x27;ve been involved in Ofsted inspections and that sort of thing, to think about potential different ways of doing things and looking into the future.</span></div></div>
+<div class="line" data-start="46.00" data-i="2"><button class="ts" onclick="seek(46.00)" title="Jump to 0:46" aria-label="Jump to 0:46"><span class="play">▶</span>0:46</button><div class="body"><span class="spk spk-interviewer">INTERVIEWER:</span> <span class="txt">Wonderful. That&#x27;s a really interesting topic. I think you&#x27;re right. We don&#x27;t always think about the historical aspect of things. We sort of think of the present context, or perhaps the more recent historical context, not way back. Can you tell us a little bit about what motivated you to do this work?</span></div></div>
+<div class="line" data-start="64.00" data-i="3"><button class="ts" onclick="seek(64.00)" title="Jump to 1:04" aria-label="Jump to 1:04"><span class="play">▶</span>1:04</button><div class="body"><span class="spk spk-anna">ANNA:</span> <span class="txt">Yeah, absolutely. So firstly, like I say, because I&#x27;m a historian and I find history interesting, it was kind of that opportunity, I guess, to think about how finding out a bit more about the past can tell us why we&#x27;ve ended up where we are right now with the inspections. And coming from different national contexts, from Sweden originally, it made me really curious — you know, how have we ended up in this situation where it seems a lot of tension is around these things? So that was interesting. And I felt like people almost felt maybe it&#x27;s inevitable, the situation we&#x27;ve got. And I thought, well, when you&#x27;re a historian, you tend to look at the longer termism of things, but that seemed to be missing a little bit. So it made me curious. So that&#x27;s kind of why I went for that. And of course, I&#x27;ve been a teacher. I&#x27;m a teacher educator. So I have been — I won&#x27;t say subjected to — I&#x27;ve been part of the inspections as well, personally. And I know how it affects teams and individuals and that sort of thing as well. So it&#x27;s kind of multifaceted, I guess, why I was interested in it.</span></div></div>
+<div class="line" data-start="126.00" data-i="4"><button class="ts" onclick="seek(126.00)" title="Jump to 2:06" aria-label="Jump to 2:06"><span class="play">▶</span>2:06</button><div class="body"><span class="spk spk-interviewer">INTERVIEWER:</span> <span class="txt">Can you share with us a couple of findings from your research?</span></div></div>
+<div class="line" data-start="129.00" data-i="5"><button class="ts" onclick="seek(129.00)" title="Jump to 2:09" aria-label="Jump to 2:09"><span class="play">▶</span>2:09</button><div class="body"><span class="spk spk-anna">ANNA:</span> <span class="txt">Yeah, absolutely. So I think the first thing, which I&#x27;ve kind of alluded to already, is that thing of: it definitely isn&#x27;t the case that what we&#x27;ve got today was ever inevitable. I mean, as a historian, you kind of always say that. And it&#x27;s very clear when you start to look in the archives and how decisions were made and why and that sort of thing — that quite small, very practical decisions have and can have, when you look at the situation we&#x27;ve got at the moment, really quite big consequences, and they&#x27;re unintended quite often. So these are decisions and things that are going on in the late 80s into the early 90s, but you can see how those things then — it didn&#x27;t have to end up the way that it did. And I think that then helps in terms of my research. My other finding that I think is really interesting is, when I did a pilot study with some people who&#x27;ve been involved in inspections — ex-inspectors, teachers and teacher educators — they were kind of saying this thing of how the sources, which is what I was hoping, were helping them to see what actually isn&#x27;t inevitable. It kind of made them question what they knew already. And that helped them then to think a little bit more out of the box in terms of what might inspections look like going forward. So that&#x27;s my second finding. So they link together a little bit, I think.</span></div></div>
+<div class="line" data-start="206.00" data-i="6"><button class="ts" onclick="seek(206.00)" title="Jump to 3:26" aria-label="Jump to 3:26"><span class="play">▶</span>3:26</button><div class="body"><span class="spk spk-interviewer">INTERVIEWER:</span> <span class="txt">So interesting. As a former history teacher myself, it&#x27;s a really interesting way to see how relevant history continues to be in terms of how we might understand the present. Was there anything that sort of surprised you about the research you did?</span></div></div>
+<div class="line" data-start="221.00" data-i="7"><button class="ts" onclick="seek(221.00)" title="Jump to 3:41" aria-label="Jump to 3:41"><span class="play">▶</span>3:41</button><div class="body"><span class="spk spk-anna">ANNA:</span> <span class="txt">Yeah, I&#x27;ve been writing about this just now as well, so I&#x27;m quite excited about this. I sound like that — you know, I get excited about historical policy making. But yeah, what surprised me when I started to look at it is how absent the long term is in current debates, I think. And then when I was looking at the creation of Ofsted and how that happened, I kind of realized that actually there were lots of policy areas where the government wanted solutions, or things to work more in the way that they were looking at things. So it wasn&#x27;t just about the quality of education when Ofsted was created. Ofsted kind of helped to respond to other things as well. Like, for example, the national curriculum comes in in 1988, and the government wants some way to know how and where this is being implemented and that kind of thing. So Ofsted can answer that question. There was comprehensivisation, so comprehensive schools being rolled out from the mid 60s and into the 70s, and I think you can see how Ofsted is also a response to that and kind of checking up on, you know, how is this going? Because there was a lot of criticism of progressive education and that sort of thing. We haven&#x27;t got grammar schools to keep a check on things, so Ofsted kind of responds to that. It also responds to the desire to have a more marketized education sector. So actually, when you look at it from a historical perspective, you can see how Ofsted isn&#x27;t just about the quality of education from the government&#x27;s point of view. They are being able to address lots of different areas where they want to push their policymaking forward and checking on things. So I think that&#x27;s quite exciting as a historian, but also in the present day kind of discussion. Because then you can see, if you are someone who wants to perhaps campaign for change of Ofsted, or even abolition that some people are talking about, then that kind of approach to it and being aware of that can help you to form a more informed argument that will maybe have a bit more purchase with the policymakers.</span></div></div>
+<div class="line" data-start="340.00" data-i="8"><button class="ts" onclick="seek(340.00)" title="Jump to 5:40" aria-label="Jump to 5:40"><span class="play">▶</span>5:40</button><div class="body"><span class="spk spk-interviewer">INTERVIEWER:</span> <span class="txt">So perhaps looking at the questions to which Ofsted became an answer at the time, and considering are they the same questions or different questions today, might be a way of engaging beyond the usual sort of for or against?</span></div></div>
+<div class="line" data-start="354.00" data-i="9"><button class="ts" onclick="seek(354.00)" title="Jump to 5:54" aria-label="Jump to 5:54"><span class="play">▶</span>5:54</button><div class="body"><span class="spk spk-anna">ANNA:</span> <span class="txt">Yeah, absolutely. So you can have it more nuanced. And actually, I think it can put you in a stronger position if you&#x27;re kind of an activist, you want to campaign for whatever it is, whether it&#x27;s reform or abolition.</span></div></div>
+<div class="line" data-start="367.00" data-i="10"><button class="ts" onclick="seek(367.00)" title="Jump to 6:07" aria-label="Jump to 6:07"><span class="play">▶</span>6:07</button><div class="body"><span class="spk spk-interviewer">INTERVIEWER:</span> <span class="txt">So you work a lot with our people in teacher education, our students in teacher education. What do you think educators — both our student teachers, but also our mentors, our mentees and our partners in the school and our school leaders, perhaps our parents and people just in the general public — what do you think they should know about this?</span></div></div>
+<div class="line" data-start="390.00" data-i="11"><button class="ts" onclick="seek(390.00)" title="Jump to 6:30" aria-label="Jump to 6:30"><span class="play">▶</span>6:30</button><div class="body"><span class="spk spk-anna">ANNA:</span> <span class="txt">I think it&#x27;s that thing of thinking a bit more about what that long termism can inform us about, I think. So that&#x27;s important. But I also think, when we did the pilot workshops, for example, using those historical sources — yes, the participants said it helped me think a bit more outside the box, because I could see that actually these really small decisions have got really big consequences, but actually it could have gone in a number of ways, and this is what we&#x27;ve got. So that&#x27;s also true in the present. You know, there isn&#x27;t, like, a given of what&#x27;s going to happen, and actually there are ways to affect it. But what they also found, which I thought was really interesting, is that they found it quite cathartic, the whole thing, to have a space to discuss it — but also to see that, yes, we&#x27;re all wrapped up in this and it&#x27;s hard to see that there are different ways of doing it, but actually they found it really helpful. And it&#x27;s interesting because they did come from kind of different perspectives, as an ex-inspector, like I said, and teachers and teacher educators, but they found that space really kind of supportive, I guess, as well. So there was like a dual thing there, which I found quite — I mean, as a researcher, that&#x27;s kind of what you want. You know, it&#x27;s actually helping the participants and not just your research project, if that makes sense. So, yeah, I&#x27;m hoping that might be quite helpful.</span></div></div>
+<div class="line" data-start="466.00" data-i="12"><button class="ts" onclick="seek(466.00)" title="Jump to 7:46" aria-label="Jump to 7:46"><span class="play">▶</span>7:46</button><div class="body"><span class="spk spk-interviewer">INTERVIEWER:</span> <span class="txt">It makes a lot of sense. And I think those of us working in research and education, when we think about how often we&#x27;re having to explain what we do in the public, I think it&#x27;s important also from the public perspective that they realise this wasn&#x27;t inevitable, and that there are different ways to understand policy — not just this one, but perhaps various policies.</span></div></div>
+<div class="line" data-start="485.00" data-i="13"><button class="ts" onclick="seek(485.00)" title="Jump to 8:05" aria-label="Jump to 8:05"><span class="play">▶</span>8:05</button><div class="body"><span class="spk spk-anna">ANNA:</span> <span class="txt">Yeah, absolutely. So my hope is that you can bring this forward as a way of actually impacting on the policymaking process. So using historical perspectives to think about how can you get different thinking coming to the fore and that sort of thing, to inform actual policymaking going forward as well. So, yeah, absolutely. And I think that feeling of, well, we&#x27;ve got what we&#x27;ve got, there&#x27;s not a lot we can do about it — actually, this is one way of trying to think, oh, actually there are ways that you can incorporate it into the actual policymaking process going forward as well.</span></div></div>
+<div class="line" data-start="520.00" data-i="14"><button class="ts" onclick="seek(520.00)" title="Jump to 8:40" aria-label="Jump to 8:40"><span class="play">▶</span>8:40</button><div class="body"><span class="spk spk-interviewer">INTERVIEWER:</span> <span class="txt">Well, history and history teaching is definitely relevant.</span></div></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeFull()">
+  <div class="sheet">
+    <header>
+      <h2>Full transcript</h2>
+      <div class="acts">
+        <button class="primary" id="copyBtn" onclick="copyFull()">Copy all</button>
+        <button onclick="closeFull()">Close</button>
+      </div>
+    </header>
+    <div class="full" id="fullText"></div>
+  </div>
+</div>
+
+<script>
+  const STARTS = [1, 5, 46, 64, 126, 129, 206, 221, 340, 354, 367, 390, 466, 485, 520];
+  const PLAIN = "INTERVIEWER: Welcome, Anna. Do you want to tell us a little bit about your project?\n\nANNA: Yes, absolutely. So my project is mainly to do with archival research because I'm a historian. It's about the history of Ofsted, and I found that there wasn't a lot out there about the history of Ofsted, which was quite surprising actually. But I felt like, oh yeah, there's a bit of a gap in the market, so I'm going to look at that. And I'm really interested as a historian of education in policy as well, so that's part of it. The second part of my project then is to think about how the sources I found in the archive can be used as a bit of a stimulus for people who've been involved in Ofsted inspections and that sort of thing, to think about potential different ways of doing things and looking into the future.\n\nINTERVIEWER: Wonderful. That's a really interesting topic. I think you're right. We don't always think about the historical aspect of things. We sort of think of the present context, or perhaps the more recent historical context, not way back. Can you tell us a little bit about what motivated you to do this work?\n\nANNA: Yeah, absolutely. So firstly, like I say, because I'm a historian and I find history interesting, it was kind of that opportunity, I guess, to think about how finding out a bit more about the past can tell us why we've ended up where we are right now with the inspections. And coming from different national contexts, from Sweden originally, it made me really curious \u2014 you know, how have we ended up in this situation where it seems a lot of tension is around these things? So that was interesting. And I felt like people almost felt maybe it's inevitable, the situation we've got. And I thought, well, when you're a historian, you tend to look at the longer termism of things, but that seemed to be missing a little bit. So it made me curious. So that's kind of why I went for that. And of course, I've been a teacher. I'm a teacher educator. So I have been \u2014 I won't say subjected to \u2014 I've been part of the inspections as well, personally. And I know how it affects teams and individuals and that sort of thing as well. So it's kind of multifaceted, I guess, why I was interested in it.\n\nINTERVIEWER: Can you share with us a couple of findings from your research?\n\nANNA: Yeah, absolutely. So I think the first thing, which I've kind of alluded to already, is that thing of: it definitely isn't the case that what we've got today was ever inevitable. I mean, as a historian, you kind of always say that. And it's very clear when you start to look in the archives and how decisions were made and why and that sort of thing \u2014 that quite small, very practical decisions have and can have, when you look at the situation we've got at the moment, really quite big consequences, and they're unintended quite often. So these are decisions and things that are going on in the late 80s into the early 90s, but you can see how those things then \u2014 it didn't have to end up the way that it did. And I think that then helps in terms of my research. My other finding that I think is really interesting is, when I did a pilot study with some people who've been involved in inspections \u2014 ex-inspectors, teachers and teacher educators \u2014 they were kind of saying this thing of how the sources, which is what I was hoping, were helping them to see what actually isn't inevitable. It kind of made them question what they knew already. And that helped them then to think a little bit more out of the box in terms of what might inspections look like going forward. So that's my second finding. So they link together a little bit, I think.\n\nINTERVIEWER: So interesting. As a former history teacher myself, it's a really interesting way to see how relevant history continues to be in terms of how we might understand the present. Was there anything that sort of surprised you about the research you did?\n\nANNA: Yeah, I've been writing about this just now as well, so I'm quite excited about this. I sound like that \u2014 you know, I get excited about historical policy making. But yeah, what surprised me when I started to look at it is how absent the long term is in current debates, I think. And then when I was looking at the creation of Ofsted and how that happened, I kind of realized that actually there were lots of policy areas where the government wanted solutions, or things to work more in the way that they were looking at things. So it wasn't just about the quality of education when Ofsted was created. Ofsted kind of helped to respond to other things as well. Like, for example, the national curriculum comes in in 1988, and the government wants some way to know how and where this is being implemented and that kind of thing. So Ofsted can answer that question. There was comprehensivisation, so comprehensive schools being rolled out from the mid 60s and into the 70s, and I think you can see how Ofsted is also a response to that and kind of checking up on, you know, how is this going? Because there was a lot of criticism of progressive education and that sort of thing. We haven't got grammar schools to keep a check on things, so Ofsted kind of responds to that. It also responds to the desire to have a more marketized education sector. So actually, when you look at it from a historical perspective, you can see how Ofsted isn't just about the quality of education from the government's point of view. They are being able to address lots of different areas where they want to push their policymaking forward and checking on things. So I think that's quite exciting as a historian, but also in the present day kind of discussion. Because then you can see, if you are someone who wants to perhaps campaign for change of Ofsted, or even abolition that some people are talking about, then that kind of approach to it and being aware of that can help you to form a more informed argument that will maybe have a bit more purchase with the policymakers.\n\nINTERVIEWER: So perhaps looking at the questions to which Ofsted became an answer at the time, and considering are they the same questions or different questions today, might be a way of engaging beyond the usual sort of for or against?\n\nANNA: Yeah, absolutely. So you can have it more nuanced. And actually, I think it can put you in a stronger position if you're kind of an activist, you want to campaign for whatever it is, whether it's reform or abolition.\n\nINTERVIEWER: So you work a lot with our people in teacher education, our students in teacher education. What do you think educators \u2014 both our student teachers, but also our mentors, our mentees and our partners in the school and our school leaders, perhaps our parents and people just in the general public \u2014 what do you think they should know about this?\n\nANNA: I think it's that thing of thinking a bit more about what that long termism can inform us about, I think. So that's important. But I also think, when we did the pilot workshops, for example, using those historical sources \u2014 yes, the participants said it helped me think a bit more outside the box, because I could see that actually these really small decisions have got really big consequences, but actually it could have gone in a number of ways, and this is what we've got. So that's also true in the present. You know, there isn't, like, a given of what's going to happen, and actually there are ways to affect it. But what they also found, which I thought was really interesting, is that they found it quite cathartic, the whole thing, to have a space to discuss it \u2014 but also to see that, yes, we're all wrapped up in this and it's hard to see that there are different ways of doing it, but actually they found it really helpful. And it's interesting because they did come from kind of different perspectives, as an ex-inspector, like I said, and teachers and teacher educators, but they found that space really kind of supportive, I guess, as well. So there was like a dual thing there, which I found quite \u2014 I mean, as a researcher, that's kind of what you want. You know, it's actually helping the participants and not just your research project, if that makes sense. So, yeah, I'm hoping that might be quite helpful.\n\nINTERVIEWER: It makes a lot of sense. And I think those of us working in research and education, when we think about how often we're having to explain what we do in the public, I think it's important also from the public perspective that they realise this wasn't inevitable, and that there are different ways to understand policy \u2014 not just this one, but perhaps various policies.\n\nANNA: Yeah, absolutely. So my hope is that you can bring this forward as a way of actually impacting on the policymaking process. So using historical perspectives to think about how can you get different thinking coming to the fore and that sort of thing, to inform actual policymaking going forward as well. So, yeah, absolutely. And I think that feeling of, well, we've got what we've got, there's not a lot we can do about it \u2014 actually, this is one way of trying to think, oh, actually there are ways that you can incorporate it into the actual policymaking process going forward as well.\n\nINTERVIEWER: Well, history and history teaching is definitely relevant.";
+  const SRC_HD = "C0490.mp4";
+  const SRC_4K = "";
+  const v = document.getElementById('v');
+  const lines = Array.from(document.querySelectorAll('.line'));
+  let follow = true, active = -1, is4k = false;
+
+  function setQuality(want4k) {
+    if (want4k === is4k) return;
+    const t = v.currentTime, playing = !v.paused;
+    is4k = want4k;
+    v.src = is4k ? SRC_4K : SRC_HD;
+    v.addEventListener('loadedmetadata', () => { v.currentTime = t; if (playing) v.play(); }, {once:true});
+    document.getElementById('q4K').classList.toggle('sel', is4k);
+    document.getElementById('qHD').classList.toggle('sel', !is4k);
+  }
+
+  function seek(t) { v.currentTime = t + 0.001; v.play(); }
+  function toggleFollow() {
+    follow = !follow;
+    const b = document.getElementById('follow');
+    b.textContent = 'Auto-scroll: ' + (follow ? 'on' : 'off');
+    b.classList.toggle('on', follow);
+  }
+  function idxFor(t) {
+    let lo = 0, hi = STARTS.length - 1, ans = 0;
+    while (lo <= hi) { const m = (lo+hi)>>1;
+      if (STARTS[m] <= t) { ans = m; lo = m+1; } else { hi = m-1; } }
+    return ans;
+  }
+  v.addEventListener('timeupdate', () => {
+    const i = idxFor(v.currentTime);
+    if (i !== active) {
+      if (active >= 0) lines[active].classList.remove('active');
+      lines[i].classList.add('active');
+      active = i;
+      if (follow) lines[i].scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  });
+
+  // Full transcript overlay
+  const overlay = document.getElementById('overlay');
+  document.getElementById('fullText').textContent = PLAIN;
+  function openFull() { overlay.classList.add('show'); }
+  function closeFull() { overlay.classList.remove('show'); }
+  async function copyFull() {
+    const btn = document.getElementById('copyBtn');
+    try { await navigator.clipboard.writeText(PLAIN); }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById('fullText'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand('copy'); } catch (_) {}
+      s.removeAllRanges();
+    }
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = 'Copy all', 1600);
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeFull(); });
+</script>
+</body>
+</html>
